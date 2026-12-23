@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pedropereirabatista17-ctrl.github.io/cifravideos/sitemap.xml
