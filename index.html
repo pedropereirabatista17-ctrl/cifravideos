@@ -92,4 +92,9 @@ footer{padding:34px 20px 110px;text-align:center;opacity:.75;font-size:14px;line
 <footer>CifraVídeos.com — Sua música ganha vida<br>Criado por Pedro Pereira Batista • Aplicativo gratuito para Android</footer>
 <a class="sticky" href="assets/cifravideos.apk" download>Baixar CifraVídeos grátis<small>Grátis para Android</small></a>
 <script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="assets/cifravideos.apk"]');if(!a)return;e.preventDefault();var t=a.innerHTML;a.innerHTML='Preparando download...';
+function go(){try{var bin=atob(window.CV_APK_B64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));var l=document.createElement('a');l.href=url;l.download='CifraVideos.apk';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);a.innerHTML=t;}catch(err){a.innerHTML=t;window.location.href='assets/cifravideos.apk';}}
+if(window.CV_APK_B64){go();}else{var sc=document.createElement('script');sc.src='assets/apk-v54.js';sc.onload=go;sc.onerror=function(){a.innerHTML=t;window.location.href='assets/cifravideos.apk';};document.head.appendChild(sc);}});
+</script>
 </body></html>
